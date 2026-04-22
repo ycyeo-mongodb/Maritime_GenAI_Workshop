@@ -28,16 +28,19 @@ A web demo showcasing MongoDB's `$graphLookup` for contract relationship analysi
 ## Quick Start
 
 ```bash
-cd maritime-graph-demo
+cd Maritime_GenAI_Workshop
+python3 -m venv venv
+source venv/bin/activate
 pip install -r requirements.txt
 
-export MONGODB_URI="mongodb+srv://..."
-export VOYAGE_API_KEY="..."   # optional, for vector search
+# Copy .env.example and fill in your credentials
+cp .env.example .env
+# Edit .env with your MONGODB_URI, VOYAGE_API_KEY, and BEDROCK_API_URL
 
-python -m uvicorn app:app --port 8080
+uvicorn app:app --reload --port 8000
 ```
 
-Open http://localhost:8080, click **"Generate 10K Documents"**, then explore.
+Open http://localhost:8000, click **"Generate 10K Documents"**, then explore.
 
 ## Demo Scenarios
 
