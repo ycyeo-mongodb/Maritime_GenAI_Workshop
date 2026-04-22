@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maritime Knowledge Graph — MongoDB Demo</title>
+    <script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-left">
+            <svg class="logo" width="28" height="28" viewBox="0 0 36 36" fill="none">
+                <path d="M18 3C10 3 6 8 6 14c0 8 12 19 12 19s12-11 12-19c0-6-4-11-12-11z" fill="#00ed64" opacity="0.2"/>
+                <path d="M18 8c-3.3 0-6 2.7-6 6 0 4.5 6 11 6 11s6-6.5 6-11c0-3.3-2.7-6-6-6z" fill="#00ed64"/>
+            </svg>
+            <div>
+                <h1>Maritime Knowledge Graph <span class="badge-mongodb">MongoDB</span></h1>
+                <p class="subtitle">10,000 Document GraphRAG Demo — Contract Relationship Analysis with <code>$graphLookup</code></p>
+            </div>
+        </div>
+        <div class="header-right">
+            <button id="btn-architecture" class="btn btn-arch">Architecture</button>
+            <button id="btn-embed" class="btn btn-vector" style="display:none;" onclick="embedParagraphs()">Embed Paragraphs (Voyage AI)</button>
+            <span id="vector-status" class="badge" style="display:none;"></span>
+            <span id="status-badge" class="badge badge-pending">Connecting...</span>
+            <button id="btn-generate" class="btn btn-primary" disabled>Generate 10K Documents</button>
+        </div>
+    </header>
+
+    <!-- STATS BAR -->
+    <div id="stats-bar" class="stats-bar" style="display:none;">
+        <div class="stat-card">
+            <div class="stat-value" id="stat-docs">0</div>
+            <div class="stat-label">Documents</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value" id="stat-entities">0</div>
+            <div class="stat-label">Graph Entities</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value" id="stat-rels">0</div>
+            <div class="stat-label">Relationships</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value" id="stat-vessels">0</div>
+            <div class="stat-label">Vessels</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value" id="stat-parties">0</div>
+            <div class="stat-label">Parties</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value" id="stat-ports">0</div>
+            <div class="stat-label">Ports</div>
+        </div>
+        <div class="stat-card accent">
+            <div class="stat-value" id="stat-query-time">—</div>
+            <div class="stat-label">Query Time</div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <!-- LEFT: Controls + Documents -->
+        <section class="panel panel-left">
+            <!-- Scenarios -->
+            <div class="section-block">
+                <h2>Demo Scenarios</h2>
+                <p class="hint">Pre-built scenarios showcasing <code>$graphLookup</code> at scale</p>
+                <div class="scenario-grid">
+                    <button class="scenario-btn" data-scenario="vessel_impact" data-label="Vessel Inspection">
+                        <span class="scenario-icon">🚢</span>
+                        <span>Vessel Flagged<br><small>Trace all related contracts</small></span>
+                    </button>
+                    <button class="scenario-btn" data-scenario="port_closure" data-label="Port Closure">
+                        <span class="scenario-icon">🚧</span>
+                        <span>Port Closure<br><small>Find affected shipments</small></span>
+                    </button>
+                    <button class="scenario-btn" data-scenario="company_clause_change" data-label="Clause Change">
+                        <span class="scenario-icon">📝</span>
+                        <span>Clause Change<br><small>Cross-contract impact</small></span>
+                    </button>
+                    <button class="scenario-btn" data-scenario="insurance_trace" data-label="Insurance Trace">
+                        <span class="scenario-icon">🔍</span>
+                        <span>Insurance Trace<br><small>Multi-hop coverage chain</small></span>
+                    </button>
+                </div>
+
+                <!-- Scenario Parameter -->
+                <div id="scenario-params" style="display:none;">
+                    <label id="scenario-param-label" class="input-label">Select:</label>
+                    <select id="scenario-param-select" class="select-input"></select>
+                    <button id="btn-run-scenario" class="btn btn-accent" style="margin-top:8px;width:100%;">Run Scenario</button>
+                </div>
+            </div>
+
+            <hr>
+
+            <!-- Graph Search -->
+            <div class="section-block">
+                <h2>Explore Entity</h2>
+                <div class="search-group">
+                    <input type="text" id="entity-search" placeholder="Search vessels, companies, ports..." class="text-input">
+                    <button id="btn-entity-search" class="btn btn-sm">Search</button>
+                </div>
+                <div id="entity-results" class="entity-results"></div>
+            </div>
+
+            <hr>
+
+            <!-- Document Browser -->
+            <div class="section-block flex-grow">
+                <h2>Documents <span id="doc-total" class="badge-count"></span></h2>
+                <div class="filter-row">
+                    <select id="filter-type" class="select-input select-sm">
+                        <option value="">All Types</option>
+                        <option value="charter_party">Charter Party</option>
+                        <option value="bill_of_lading">Bill of Lading</option>
+                        <option value="marine_insurance">Insurance</option>
+                        <option value="letter_of_indemnity">Letter of Indemnity</option>
+                    </select>
+                    <button id="btn-filter" class="btn btn-sm">Filter</button>
+                </div>
+                <div id="doc-list" class="doc-list"></div>
+                <div id="doc-pagination" class="pagination"></div>
+            </div>
+        </section>
+
+        <!-- CENTER: Graph + Document Viewer (toggle) -->
+        <section class="panel panel-center">
+            <!-- Graph View -->
+            <div id="graph-view">
+                <div class="panel-header">
+                    <h2>Knowledge Graph</h2>
+                    <div class="graph-controls">
+                        <select id="graph-depth" class="select-input select-sm">
+                            <option value="1">Depth 1</option>
+                            <option value="2" selected>Depth 2</option>
+                            <option value="3">Depth 3</option>
+                        </select>
+                        <button id="btn-overview" class="btn btn-sm">Overview</button>
+                        <button id="btn-fit" class="btn btn-sm">Fit</button>
+                    </div>
+                </div>
+                <div id="graph-container" class="graph-container">
+                    <div class="graph-empty">
+                        <div class="graph-empty-icon">
+                            <svg viewBox="0 0 80 80" width="80" height="80" fill="none" stroke="#333" stroke-width="1.5">
+                                <circle cx="20" cy="20" r="8" fill="#00ed6430" stroke="#00ed64"/>
+                                <circle cx="60" cy="20" r="8" fill="#3b82f630" stroke="#3b82f6"/>
+                                <circle cx="40" cy="55" r="8" fill="#f59e0b30" stroke="#f59e0b"/>
+                                <line x1="27" y1="24" x2="33" y2="49" stroke="#444"/>
+                                <line x1="53" y1="24" x2="47" y2="49" stroke="#444"/>
+                                <line x1="28" y1="20" x2="52" y2="20" stroke="#444"/>
+                            </svg>
+                        </div>
+                        <p>Generate documents to visualize the knowledge graph</p>
+                        <p class="hint">Then click a document from the left to edit clauses</p>
+                    </div>
+                </div>
+                <div id="graph-legend" class="graph-legend" style="display:none;">
+                    <span class="legend-item"><span class="dot" style="background:#00ed64"></span>Document</span>
+                    <span class="legend-item"><span class="dot" style="background:#3b82f6"></span>Party</span>
+                    <span class="legend-item"><span class="dot" style="background:#f59e0b"></span>Vessel</span>
+                    <span class="legend-item"><span class="dot" style="background:#06b6d4"></span>Port</span>
+                    <span class="legend-item"><span class="dot" style="background:#8b5cf6"></span>Legal</span>
+                    <span class="legend-item"><span class="dot" style="background:#ec4899"></span>Financial</span>
+                    <span class="legend-item"><span class="dot" style="background:#f97316"></span>Insurance</span>
+                    <span class="legend-item"><span class="dot" style="background:#84cc16"></span>Cargo</span>
+                </div>
+                <div id="graph-info" class="graph-info" style="display:none;">
+                    <span id="graph-info-text"></span>
+                    <span id="graph-info-time" class="time-badge"></span>
+                </div>
+            </div>
+
+            <!-- Document Paragraph Viewer (hidden by default) -->
+            <div id="doc-paragraph-view" style="display:none;">
+                <div class="panel-header">
+                    <div style="display:flex;align-items:center;gap:8px;">
+                        <button id="btn-back-to-graph" class="btn btn-sm">← Graph</button>
+                        <h2 id="doc-para-title"></h2>
+                    </div>
+                    <span id="doc-para-hint" class="hint" style="margin:0;">Click any paragraph to edit it</span>
+                </div>
+                <div id="doc-paragraphs" class="doc-paragraphs"></div>
+            </div>
+        </section>
+
+        <!-- RIGHT: Flagged Paragraphs + Results -->
+        <section class="panel panel-right">
+            <div class="panel-header">
+                <h2 id="right-panel-title">Analysis Results</h2>
+            </div>
+            <div id="results-container" class="results-container">
+                <div class="results-empty">
+                    <p><strong>How to use this demo:</strong></p>
+                    <ol style="text-align:left;font-size:12px;color:var(--text-2);line-height:1.8;padding-left:16px;">
+                        <li>Click a <strong>document</strong> from the left panel</li>
+                        <li>Click any <strong>clause</strong> to start editing it</li>
+                        <li>See <strong>warnings</strong> about affected contracts here</li>
+                    </ol>
+                    <hr style="margin:16px 0;">
+                    <p style="font-size:11px;">Or run a <strong>scenario</strong> from the left panel to see bulk impact analysis.</p>
+                    <div class="pipeline-preview">
+                        <h3>MongoDB Powers This Demo</h3>
+                        <div class="feature-list">
+                            <div class="feature-item">
+                                <code>$graphLookup</code>
+                                <span>Multi-hop graph traversal across 10K documents</span>
+                            </div>
+                            <div class="feature-item">
+                                <code>$vectorSearch</code>
+                                <span>Semantic similarity with Voyage AI embeddings</span>
+                            </div>
+                            <div class="feature-item">
+                                <code>Aggregation</code>
+                                <span>Real-time analytics across the document corpus</span>
+                            </div>
+                            <div class="feature-item">
+                                <code>LangGraph</code>
+                                <span>AI agent with MongoDB checkpointer + Bedrock Claude 4</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pipeline Viewer -->
+            <div class="pipeline-toggle">
+                <button id="btn-pipeline" class="btn btn-sm" style="width:100%;">Show MongoDB Pipeline</button>
+                <pre id="pipeline-code" class="pipeline-code" style="display:none;"></pre>
+            </div>
+        </section>
+    </main>
+
+    <!-- Loading -->
+    <div id="loading-overlay" class="loading-overlay" style="display:none;">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p id="loading-text">Processing...</p>
+            <p id="loading-sub" class="loading-sub"></p>
+        </div>
+    </div>
+
+    <!-- Architecture Modal -->
+    <div id="arch-modal" class="arch-modal" style="display:none;">
+        <div class="arch-modal-content">
+            <div class="arch-modal-header">
+                <h2>System Architecture — Maritime Knowledge Graph</h2>
+                <button id="btn-arch-close" class="btn btn-sm" onclick="document.getElementById('arch-modal').style.display='none'">Close</button>
+            </div>
+            <div class="arch-body">
+
+                <!-- ── ROW 1: End-to-End Flow ── -->
+                <div class="arch-section">
+                    <h3>End-to-End Data Flow</h3>
+                    <div class="arch-flow">
+                        <div class="arch-flow-step">
+                            <div class="arch-flow-icon" style="background:var(--blue);">1</div>
+                            <div class="arch-flow-label">User clicks<br>paragraph</div>
+                        </div>
+                        <svg class="arch-arrow" viewBox="0 0 40 20" width="40" height="20"><path d="M0 10 L30 10 M25 5 L32 10 L25 15" stroke="#4a5060" fill="none" stroke-width="1.5"/></svg>
+                        <div class="arch-flow-step">
+                            <div class="arch-flow-icon" style="background:var(--green);">2</div>
+                            <div class="arch-flow-label">Extract entities<br>&amp; key terms</div>
+                        </div>
+                        <svg class="arch-arrow" viewBox="0 0 40 20" width="40" height="20"><path d="M0 10 L30 10 M25 5 L32 10 L25 15" stroke="#4a5060" fill="none" stroke-width="1.5"/></svg>
+                        <div class="arch-flow-step">
+                            <div class="arch-flow-icon" style="background:var(--orange);">3</div>
+                            <div class="arch-flow-label"><code>$graphLookup</code><br>traverse graph</div>
+                        </div>
+                        <svg class="arch-arrow" viewBox="0 0 40 20" width="40" height="20"><path d="M0 10 L30 10 M25 5 L32 10 L25 15" stroke="#4a5060" fill="none" stroke-width="1.5"/></svg>
+                        <div class="arch-flow-step">
+                            <div class="arch-flow-icon" style="background:var(--red);">4</div>
+                            <div class="arch-flow-label">Flag related<br>paragraphs</div>
+                        </div>
+                        <svg class="arch-arrow" viewBox="0 0 40 20" width="40" height="20"><path d="M0 10 L30 10 M25 5 L32 10 L25 15" stroke="#4a5060" fill="none" stroke-width="1.5"/></svg>
+                        <div class="arch-flow-step">
+                            <div class="arch-flow-icon" style="background:var(--purple);">5</div>
+                            <div class="arch-flow-label">LangGraph agent<br>+ Claude 4</div>
+                        </div>
+                        <svg class="arch-arrow" viewBox="0 0 40 20" width="40" height="20"><path d="M0 10 L30 10 M25 5 L32 10 L25 15" stroke="#4a5060" fill="none" stroke-width="1.5"/></svg>
+                        <div class="arch-flow-step">
+                            <div class="arch-flow-icon" style="background:var(--cyan);">6</div>
+                            <div class="arch-flow-label">AI risk analysis<br>+ checkpoint</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ── ROW 2: Three-column Architecture ── -->
+                <div class="arch-columns">
+
+                    <!-- Frontend -->
+                    <div class="arch-box">
+                        <div class="arch-box-header" style="border-color:var(--blue);">
+                            <span class="arch-box-icon">🌐</span> Frontend (Browser)
+                        </div>
+                        <div class="arch-box-body">
+                            <div class="arch-component">
+                                <strong>app.js</strong>
+                                <span>UI orchestration, API calls</span>
+                            </div>
+                            <div class="arch-component">
+                                <strong>vis-network.js</strong>
+                                <span>Interactive graph visualization</span>
+                            </div>
+                            <div class="arch-component">
+                                <strong>Document Viewer</strong>
+                                <span>Paragraph selection + editing</span>
+                            </div>
+                            <div class="arch-component">
+                                <strong>Flagged Paragraphs</strong>
+                                <span>Cross-document impact display</span>
+                            </div>
+                            <div class="arch-component highlight-purple">
+                                <strong>AI Analysis Panel</strong>
+                                <span>LangGraph agent results</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Backend -->
+                    <div class="arch-box">
+                        <div class="arch-box-header" style="border-color:var(--green);">
+                            <span class="arch-box-icon">⚡</span> FastAPI Backend (app.py)
+                        </div>
+                        <div class="arch-box-body">
+                            <div class="arch-component">
+                                <code>GET /api/graph/entity/{name}</code>
+                                <span>$graphLookup traversal</span>
+                            </div>
+                            <div class="arch-component">
+                                <code>POST /api/paragraph-impact</code>
+                                <span>Extract + graph + match</span>
+                            </div>
+                            <div class="arch-component">
+                                <code>POST /api/scenario</code>
+                                <span>Pre-built graph scenarios</span>
+                            </div>
+                            <div class="arch-component highlight-purple">
+                                <code>POST /api/agent/analyze</code>
+                                <span>LangGraph agent endpoint</span>
+                            </div>
+                            <div class="arch-component">
+                                <code>GET /api/graph/overview</code>
+                                <span>Sampled graph for vis</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MongoDB Atlas -->
+                    <div class="arch-box arch-box-wide">
+                        <div class="arch-box-header" style="border-color:var(--green);">
+                            <svg width="16" height="16" viewBox="0 0 36 36" fill="none" style="vertical-align:middle;">
+                                <path d="M18 8c-3.3 0-6 2.7-6 6 0 4.5 6 11 6 11s6-6.5 6-11c0-3.3-2.7-6-6-6z" fill="#00ed64"/>
+                            </svg>
+                            MongoDB Atlas — <code>maritime_demo</code>
+                        </div>
+                        <div class="arch-box-body">
+                            <div class="arch-collection">
+                                <div class="arch-col-name">
+                                    <span class="arch-col-dot" style="background:var(--green);"></span>
+                                    <strong>documents</strong>
+                                    <span class="arch-col-count">10,000 docs</span>
+                                </div>
+                                <pre class="arch-schema">{
+  _id: "CP-2023-0001",
+  type: "charter_party",
+  vessel: "MV Pacific Voyager",
+  voyage_id: "VOY-0001",
+  content: "CHARTER PARTY...",
+  related_documents: ["BL-2023-0001", ...],
+  loading_port: "Singapore",
+  discharge_port: "Rotterdam"
+}</pre>
+                            </div>
+                            <div class="arch-collection">
+                                <div class="arch-col-name">
+                                    <span class="arch-col-dot" style="background:var(--orange);"></span>
+                                    <strong>knowledge_graph</strong>
+                                    <span class="arch-col-count">10,185 entities</span>
+                                </div>
+                                <pre class="arch-schema">{
+  _id: "MV Pacific Voyager",
+  type: "Vessel",
+  source_documents: ["CP-2023-0001", "BL-2023-0001", ...],
+  relationships: [
+    { target: "Coral Navigation Inc.", type: "OWNED_BY" },
+    { target: "Lloyd's Registry", type: "CLASSIFIED_BY" }
+  ]
+}</pre>
+                            </div>
+                            <div class="arch-collection">
+                                <div class="arch-col-name">
+                                    <span class="arch-col-dot" style="background:var(--purple);"></span>
+                                    <strong>checkpoints</strong>
+                                    <span class="arch-col-count">LangGraph state</span>
+                                </div>
+                                <pre class="arch-schema">{
+  thread_id: "da241121-...",
+  checkpoint_id: "1f0...",
+  checkpoint: { /* serialized agent state */ },
+  metadata: { source: "loop", step: 2 }
+}</pre>
+                            </div>
+                            <div class="arch-collection">
+                                <div class="arch-col-name">
+                                    <span class="arch-col-dot" style="background:var(--purple);"></span>
+                                    <strong>checkpoint_writes</strong>
+                                    <span class="arch-col-count">Node outputs</span>
+                                </div>
+                                <pre class="arch-schema">{
+  thread_id: "da241121-...",
+  checkpoint_id: "1f0...",
+  channel: "messages",
+  type: "list",
+  value: /* AIMessage content */
+}</pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ── ROW 3: $graphLookup + LangGraph ── -->
+                <div class="arch-columns arch-columns-2">
+
+                    <!-- How $graphLookup works -->
+                    <div class="arch-box">
+                        <div class="arch-box-header" style="border-color:var(--orange);">
+                            <span class="arch-box-icon">🔗</span> How <code>$graphLookup</code> Works in MongoDB
+                        </div>
+                        <div class="arch-box-body">
+                            <div class="arch-graph-demo">
+                                <svg viewBox="0 0 520 220" class="arch-graph-svg">
+                                    <!-- Nodes -->
+                                    <circle cx="60" cy="110" r="28" fill="#f59e0b30" stroke="#f59e0b" stroke-width="2"/>
+                                    <text x="60" y="114" text-anchor="middle" fill="#f59e0b" font-size="9" font-weight="700">MV Pacific</text>
+                                    <text x="60" y="125" text-anchor="middle" fill="#f59e0b" font-size="8">Vessel</text>
+
+                                    <circle cx="190" cy="45" r="24" fill="#3b82f630" stroke="#3b82f6" stroke-width="1.5"/>
+                                    <text x="190" y="43" text-anchor="middle" fill="#3b82f6" font-size="8" font-weight="600">Coral Nav</text>
+                                    <text x="190" y="54" text-anchor="middle" fill="#3b82f6" font-size="7">Party</text>
+
+                                    <circle cx="190" cy="175" r="24" fill="#06b6d430" stroke="#06b6d4" stroke-width="1.5"/>
+                                    <text x="190" y="173" text-anchor="middle" fill="#06b6d4" font-size="8" font-weight="600">Singapore</text>
+                                    <text x="190" y="184" text-anchor="middle" fill="#06b6d4" font-size="7">Port</text>
+
+                                    <circle cx="320" cy="45" r="24" fill="#f9731630" stroke="#f97316" stroke-width="1.5"/>
+                                    <text x="320" y="43" text-anchor="middle" fill="#f97316" font-size="8" font-weight="600">Lloyd's</text>
+                                    <text x="320" y="54" text-anchor="middle" fill="#f97316" font-size="7">Insurance</text>
+
+                                    <circle cx="320" cy="110" r="24" fill="#8b5cf630" stroke="#8b5cf6" stroke-width="1.5"/>
+                                    <text x="320" y="108" text-anchor="middle" fill="#8b5cf6" font-size="8" font-weight="600">Hague-Visby</text>
+                                    <text x="320" y="119" text-anchor="middle" fill="#8b5cf6" font-size="7">Legal Term</text>
+
+                                    <circle cx="320" cy="175" r="24" fill="#3b82f630" stroke="#3b82f6" stroke-width="1.5"/>
+                                    <text x="320" y="173" text-anchor="middle" fill="#3b82f6" font-size="8" font-weight="600">Global Co.</text>
+                                    <text x="320" y="184" text-anchor="middle" fill="#3b82f6" font-size="7">Party</text>
+
+                                    <circle cx="450" cy="80" r="24" fill="#00ed6430" stroke="#00ed64" stroke-width="1.5"/>
+                                    <text x="450" y="78" text-anchor="middle" fill="#00ed64" font-size="8" font-weight="600">CP-0001</text>
+                                    <text x="450" y="89" text-anchor="middle" fill="#00ed64" font-size="7">Document</text>
+
+                                    <circle cx="450" cy="150" r="24" fill="#00ed6430" stroke="#00ed64" stroke-width="1.5"/>
+                                    <text x="450" y="148" text-anchor="middle" fill="#00ed64" font-size="8" font-weight="600">BL-0001</text>
+                                    <text x="450" y="159" text-anchor="middle" fill="#00ed64" font-size="7">Document</text>
+
+                                    <!-- Edges -->
+                                    <line x1="85" y1="96" x2="168" y2="57" stroke="#3a3f55" stroke-width="1"/>
+                                    <text x="120" y="68" fill="#6b7280" font-size="7">OWNED_BY</text>
+
+                                    <line x1="85" y1="124" x2="168" y2="163" stroke="#3a3f55" stroke-width="1"/>
+                                    <text x="113" y="155" fill="#6b7280" font-size="7">DOCKS_AT</text>
+
+                                    <line x1="212" y1="45" x2="298" y2="45" stroke="#3a3f55" stroke-width="1"/>
+                                    <text x="255" y="38" fill="#6b7280" font-size="7">INSURED_BY</text>
+
+                                    <line x1="212" y1="60" x2="298" y2="100" stroke="#3a3f55" stroke-width="1"/>
+                                    <text x="245" y="88" fill="#6b7280" font-size="7">GOVERNED_BY</text>
+
+                                    <line x1="212" y1="175" x2="298" y2="175" stroke="#3a3f55" stroke-width="1"/>
+                                    <text x="255" y="195" fill="#6b7280" font-size="7">TRADES_VIA</text>
+
+                                    <line x1="342" y1="55" x2="428" y2="72" stroke="#3a3f55" stroke-width="1" stroke-dasharray="4,3"/>
+                                    <line x1="342" y1="120" x2="428" y2="86" stroke="#3a3f55" stroke-width="1" stroke-dasharray="4,3"/>
+                                    <line x1="342" y1="165" x2="428" y2="145" stroke="#3a3f55" stroke-width="1" stroke-dasharray="4,3"/>
+                                    <line x1="342" y1="170" x2="428" y2="155" stroke="#3a3f55" stroke-width="1" stroke-dasharray="4,3"/>
+
+                                    <!-- Hop labels -->
+                                    <rect x="110" y="93" width="50" height="16" rx="8" fill="#f59e0b" opacity="0.2"/>
+                                    <text x="135" y="104" text-anchor="middle" fill="#f59e0b" font-size="8" font-weight="700">Hop 0</text>
+
+                                    <rect x="240" y="100" width="50" height="16" rx="8" fill="#3b82f6" opacity="0.2"/>
+                                    <text x="265" y="111" text-anchor="middle" fill="#3b82f6" font-size="8" font-weight="700">Hop 1</text>
+
+                                    <rect x="390" y="108" width="50" height="16" rx="8" fill="#00ed64" opacity="0.2"/>
+                                    <text x="415" y="119" text-anchor="middle" fill="#00ed64" font-size="8" font-weight="700">Hop 2</text>
+                                </svg>
+                            </div>
+                            <div class="arch-pipeline-box">
+                                <div class="arch-pipeline-title">Aggregation Pipeline</div>
+                                <pre class="arch-pipeline-code">db.knowledge_graph.aggregate([
+  { $match: { _id: "MV Pacific Voyager" } },
+  { $graphLookup: {
+      from: "knowledge_graph",
+      startWith: "$relationships.target",
+      connectFromField: "relationships.target",
+      connectToField: "_id",
+      as: "connected",
+      maxDepth: 2,
+      depthField: "hops"
+  }}
+])</pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- LangGraph + AWS -->
+                    <div class="arch-box">
+                        <div class="arch-box-header" style="border-color:var(--purple);">
+                            <span class="arch-box-icon">🤖</span> LangGraph Agent + AWS Bedrock
+                        </div>
+                        <div class="arch-box-body">
+                            <div class="arch-agent-flow">
+                                <!-- LangGraph StateGraph -->
+                                <div class="arch-agent-graph">
+                                    <div class="arch-agent-title">LangGraph StateGraph</div>
+                                    <div class="arch-agent-nodes">
+                                        <div class="arch-agent-node start">START</div>
+                                        <svg class="arch-arrow-sm" viewBox="0 0 30 16" width="30" height="16"><path d="M0 8 L22 8 M18 4 L24 8 L18 12" stroke="#4a5060" fill="none" stroke-width="1.5"/></svg>
+                                        <div class="arch-agent-node gather">gather_context</div>
+                                        <svg class="arch-arrow-sm" viewBox="0 0 30 16" width="30" height="16"><path d="M0 8 L22 8 M18 4 L24 8 L18 12" stroke="#4a5060" fill="none" stroke-width="1.5"/></svg>
+                                        <div class="arch-agent-node analyze">analyze_impact</div>
+                                        <svg class="arch-arrow-sm" viewBox="0 0 30 16" width="30" height="16"><path d="M0 8 L22 8 M18 4 L24 8 L18 12" stroke="#4a5060" fill="none" stroke-width="1.5"/></svg>
+                                        <div class="arch-agent-node end">END</div>
+                                    </div>
+                                </div>
+
+                                <!-- AWS Stack -->
+                                <div class="arch-aws-stack">
+                                    <div class="arch-aws-title">AWS Cloud</div>
+                                    <div class="arch-aws-row">
+                                        <div class="arch-aws-svc apigw">
+                                            <strong>API Gateway</strong>
+                                            <span>POST /maritime_agent</span>
+                                            <code>kllxjgmeg3</code>
+                                        </div>
+                                        <svg class="arch-arrow-sm" viewBox="0 0 30 16" width="30" height="16"><path d="M0 8 L22 8 M18 4 L24 8 L18 12" stroke="#4a5060" fill="none" stroke-width="1.5"/></svg>
+                                        <div class="arch-aws-svc lambda">
+                                            <strong>Lambda</strong>
+                                            <span>maritime-contract-agent</span>
+                                            <code>Python 3.12</code>
+                                        </div>
+                                        <svg class="arch-arrow-sm" viewBox="0 0 30 16" width="30" height="16"><path d="M0 8 L22 8 M18 4 L24 8 L18 12" stroke="#4a5060" fill="none" stroke-width="1.5"/></svg>
+                                        <div class="arch-aws-svc bedrock">
+                                            <strong>Bedrock</strong>
+                                            <span>Claude Sonnet 4</span>
+                                            <code>global endpoint</code>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Checkpointer -->
+                                <div class="arch-checkpoint">
+                                    <div class="arch-checkpoint-title">MongoDBSaver Checkpointer</div>
+                                    <div class="arch-checkpoint-desc">
+                                        Each agent invocation creates a <strong>thread</strong> in MongoDB.
+                                        Every node transition persists state to <code>checkpoints</code> and writes to <code>checkpoint_writes</code>.
+                                        Enables: time-travel, human-in-the-loop, fault tolerance.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ── ROW 4: Entity Relationship Types ── -->
+                <div class="arch-section">
+                    <h3>Knowledge Graph Entity &amp; Relationship Types</h3>
+                    <div class="arch-entity-grid">
+                        <div class="arch-entity-card" style="border-color:var(--orange);">
+                            <div class="arch-entity-name" style="color:var(--orange);">Vessel</div>
+                            <div class="arch-entity-rels">OWNED_BY, CLASSIFIED_BY, DOCKS_AT</div>
+                        </div>
+                        <div class="arch-entity-card" style="border-color:var(--blue);">
+                            <div class="arch-entity-name" style="color:var(--blue);">Party</div>
+                            <div class="arch-entity-rels">TRADES_WITH, INSURED_BY, INDEMNIFIES</div>
+                        </div>
+                        <div class="arch-entity-card" style="border-color:var(--cyan);">
+                            <div class="arch-entity-name" style="color:var(--cyan);">Port</div>
+                            <div class="arch-entity-rels">LOADS_AT, DISCHARGES_AT</div>
+                        </div>
+                        <div class="arch-entity-card" style="border-color:#f97316;">
+                            <div class="arch-entity-name" style="color:#f97316;">Insurance</div>
+                            <div class="arch-entity-rels">COVERS, UNDERWRITTEN_BY</div>
+                        </div>
+                        <div class="arch-entity-card" style="border-color:var(--purple);">
+                            <div class="arch-entity-name" style="color:var(--purple);">Legal_Term</div>
+                            <div class="arch-entity-rels">GOVERNS, REFERENCED_IN</div>
+                        </div>
+                        <div class="arch-entity-card" style="border-color:var(--pink);">
+                            <div class="arch-entity-name" style="color:var(--pink);">Financial_Term</div>
+                            <div class="arch-entity-rels">APPLIES_TO, DENOMINATED_IN</div>
+                        </div>
+                        <div class="arch-entity-card" style="border-color:#84cc16;">
+                            <div class="arch-entity-name" style="color:#84cc16;">Cargo</div>
+                            <div class="arch-entity-rels">CARRIED_BY, SHIPPED_FROM</div>
+                        </div>
+                        <div class="arch-entity-card" style="border-color:#a855f7;">
+                            <div class="arch-entity-name" style="color:#a855f7;">Regulation</div>
+                            <div class="arch-entity-rels">COMPLIANCE_WITH, GOVERNED_BY</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

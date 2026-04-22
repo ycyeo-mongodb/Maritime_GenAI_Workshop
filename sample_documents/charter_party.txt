@@ -1,0 +1,68 @@
+VOYAGE CHARTER PARTY AGREEMENT
+Document Reference: CP-2024-0892
+Date: 15 March 2024
+
+PARTIES:
+Owner: Pacific Maritime Holdings Ltd. ("Owner")
+Registered Address: 12 Marina Boulevard, Singapore 018982
+Charterer: Global Commodities Trading Pte Ltd ("Charterer")
+Registered Address: 8 Raffles Place, #30-01, Singapore 048619
+
+VESSEL PARTICULARS:
+Vessel Name: MV Pacific Voyager
+IMO Number: 9876543
+Flag State: Singapore
+Classification Society: Lloyd's Register
+Gross Tonnage: 45,000 GT
+Deadweight: 82,500 DWT
+Year Built: 2019
+
+CLAUSE 1 - VOYAGE DESCRIPTION
+1.1 The Owner agrees to provide the Vessel for a voyage from the Port of Singapore (loading port) to the Port of Rotterdam, Netherlands (discharge port), with an estimated voyage duration of 28 days.
+1.2 The Vessel shall proceed with utmost dispatch to the loading port and, upon completion of loading, proceed directly to the discharge port.
+
+CLAUSE 2 - CARGO
+2.1 The Charterer shall load a full cargo of crude palm oil, approximately 75,000 metric tonnes, in bulk.
+2.2 Cargo shall comply with all applicable International Maritime Organization (IMO) regulations and International Convention for the Prevention of Pollution from Ships (MARPOL) requirements.
+2.3 The Charterer warrants that the cargo is not subject to any international sanctions or trade restrictions.
+
+CLAUSE 3 - FREIGHT AND PAYMENT
+3.1 Freight Rate: USD 18.50 per metric tonne, totalling approximately USD 1,387,500.
+3.2 Payment Terms: 90% of estimated freight payable within 5 banking days of signing Bills of Lading. Balance payable upon completion of discharge.
+3.3 Freight shall be deemed earned and non-refundable upon loading, vessel and/or cargo lost or not lost.
+3.4 All payments shall be made in United States Dollars to the Owner's designated bank account at DBS Bank, Singapore.
+
+CLAUSE 4 - LAYTIME AND DEMURRAGE
+4.1 Laytime: Loading - 72 hours; Discharge - 96 hours. Laytime commences 6 hours after Notice of Readiness (NOR) is tendered.
+4.2 Demurrage Rate: USD 25,000 per day or pro rata for any part thereof.
+4.3 Despatch Rate: USD 12,500 per day for all time saved.
+
+CLAUSE 5 - INSURANCE
+5.1 The Owner shall maintain Hull and Machinery (H&M) insurance for the Vessel with a minimum coverage of USD 50,000,000, underwritten by a reputable P&I Club member.
+5.2 The Charterer shall procure and maintain cargo insurance covering the full CIF value of the cargo plus 10%, with coverage under Institute Cargo Clauses (A).
+5.3 Both parties shall provide certificates of insurance to the other party prior to the commencement of loading.
+5.4 Insurance policies shall reference this Charter Party Agreement (CP-2024-0892) and the Bill of Lading number.
+
+CLAUSE 6 - INDEMNITY AND LIABILITY
+6.1 The Owner shall indemnify the Charterer against all claims, losses, and damages arising from the Owner's negligence or breach of this Agreement, including but not limited to environmental pollution, personal injury, or property damage.
+6.2 The Charterer shall indemnify the Owner against all claims arising from the nature of the cargo, including contamination, hazardous substance exposure, or regulatory penalties.
+6.3 Neither party shall be liable for consequential or indirect damages exceeding the total freight value.
+6.4 Force Majeure: Neither party shall be liable for failure to perform obligations due to war, piracy, natural disasters, pandemics, government sanctions, or port closures.
+
+CLAUSE 7 - GOVERNING LAW AND ARBITRATION
+7.1 This Agreement shall be governed by and construed in accordance with English Law.
+7.2 Any dispute arising under this Agreement shall be referred to arbitration in London, in accordance with the London Maritime Arbitrators Association (LMAA) Terms.
+7.3 The arbitration tribunal shall consist of three arbitrators - one appointed by each party and a third appointed by the two party-appointed arbitrators.
+7.4 The Singapore International Arbitration Centre (SIAC) shall serve as an alternative arbitration venue if mutually agreed by both parties.
+
+CLAUSE 8 - COMPLIANCE AND SANCTIONS
+8.1 Both parties warrant compliance with all applicable international sanctions, including those imposed by the United Nations, European Union, United States (OFAC), and Singapore.
+8.2 The Owner reserves the right to refuse to proceed to any port or discharge cargo if doing so would breach any applicable sanctions regime.
+
+CLAUSE 9 - TERMINATION
+9.1 Either party may terminate this Agreement upon 30 days written notice if the other party commits a material breach that remains unremedied.
+9.2 Upon termination, all accrued rights and obligations shall survive, including payment obligations and indemnity provisions.
+
+Signed:
+For the Owner: Captain James Chen, Director, Pacific Maritime Holdings Ltd.
+For the Charterer: Ms. Sarah Tan, VP Operations, Global Commodities Trading Pte Ltd.

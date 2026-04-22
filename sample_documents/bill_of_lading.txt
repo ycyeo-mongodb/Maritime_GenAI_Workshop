@@ -1,0 +1,73 @@
+BILL OF LADING
+Document Reference: BL-2024-SG-4521
+Date of Issue: 22 March 2024
+
+SHIPPED ON BOARD
+
+Carrier: Pacific Maritime Holdings Ltd.
+Vessel: MV Pacific Voyager
+IMO Number: 9876543
+Voyage Number: PV-2024-017
+
+Shipper:
+Global Commodities Trading Pte Ltd
+8 Raffles Place, #30-01, Singapore 048619
+Contact: Ms. Sarah Tan, VP Operations
+
+Consignee:
+European Refining Group B.V.
+Wilhelminakade 85, 3072 AP Rotterdam, Netherlands
+Contact: Mr. Erik van der Berg, Logistics Director
+
+Notify Party:
+Rotterdam Port Logistics Services B.V.
+Waalhaven Z.z. 16, 3089 JH Rotterdam, Netherlands
+
+Port of Loading: Port of Singapore
+Port of Discharge: Port of Rotterdam, Netherlands
+Place of Delivery: Rotterdam Terminal 7
+
+CARGO DESCRIPTION:
+Commodity: Crude Palm Oil (CPO)
+Grade: RBD (Refined, Bleached, Deodorized)
+Quantity: 74,850 Metric Tonnes
+Number of Tanks: 12 cargo tanks
+Temperature at Loading: 45°C
+Packaging: Bulk liquid
+
+MARKS AND NUMBERS:
+Cargo Reference: GCT-CPO-2024-0322
+Charter Party Reference: CP-2024-0892
+Letter of Credit Reference: LC-DBS-2024-7891
+
+FREIGHT DETAILS:
+Freight Rate: USD 18.50 per metric tonne (as per Charter Party CP-2024-0892)
+Total Freight: USD 1,384,725.00
+Freight Status: Prepaid (90% received; balance due on discharge completion)
+
+SPECIAL CONDITIONS:
+1. This Bill of Lading is subject to all terms and conditions of the Charter Party Agreement dated 15 March 2024, reference CP-2024-0892, between Pacific Maritime Holdings Ltd. and Global Commodities Trading Pte Ltd.
+2. Cargo loaded in apparent good order and condition, subject to the Hague-Visby Rules as incorporated by the Carriage of Goods by Sea Act 1971.
+3. Cargo temperature must be maintained between 40°C and 50°C throughout the voyage to prevent solidification.
+4. The Carrier shall not be liable for any loss or damage arising from the inherent nature of the cargo, including but not limited to quality deterioration, contamination, or temperature variations within the specified range.
+5. General Average, if any, shall be adjusted in London in accordance with the York-Antwerp Rules 2016.
+6. Both parties acknowledge compliance with MARPOL Annex II regulations for the carriage of noxious liquid substances in bulk.
+
+NOTICES AND DECLARATIONS:
+- Dangerous Goods Declaration: Not applicable (CPO is not classified as dangerous goods under IMDG Code)
+- Phytosanitary Certificate: PSC-SG-2024-11234 issued by Singapore Food Agency
+- Certificate of Origin: CO-SG-2024-33892 issued by Singapore Customs
+
+INSURANCE:
+Cargo insured under Marine Insurance Policy MI-2024-LM-7823, underwritten by Lloyd's Market London, covering Institute Cargo Clauses (A) for CIF value plus 10%.
+
+GOVERNING LAW:
+This Bill of Lading shall be governed by English Law, subject to the Hague-Visby Rules. Any disputes shall be referred to arbitration in London under LMAA Terms, consistent with the governing law provisions of Charter Party CP-2024-0892.
+
+ORIGINAL BILLS OF LADING:
+Three (3) originals have been issued. Upon surrender of any one original, the others shall be void.
+
+Signed for and on behalf of the Carrier:
+Captain Ahmad Razak, Master of MV Pacific Voyager
+Date: 22 March 2024
+Port of Singapore

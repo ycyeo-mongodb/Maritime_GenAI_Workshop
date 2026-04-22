@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+pymongo[srv]
+requests
+pydantic
+python-dotenv
+langgraph
+langgraph-checkpoint-mongodb
+langchain-core

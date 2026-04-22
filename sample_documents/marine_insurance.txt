@@ -1,0 +1,105 @@
+MARINE CARGO INSURANCE POLICY
+Policy Number: MI-2024-LM-7823
+Date of Issue: 18 March 2024
+Effective Date: 22 March 2024
+
+UNDERWRITERS:
+Lead Underwriter: Lloyd's Market London - Syndicate 2468
+Co-Underwriters:
+  - Tokio Marine Insurance Singapore Pte Ltd (20% share)
+  - MSIG Insurance (Singapore) Pte Ltd (15% share)
+Insurance Broker: Marsh McLennan Pte Ltd, Singapore
+
+ASSURED:
+Primary Assured: Global Commodities Trading Pte Ltd
+8 Raffles Place, #30-01, Singapore 048619
+Contact: Ms. Sarah Tan, VP Operations
+
+Co-Assured (as their interest may appear):
+European Refining Group B.V.
+Wilhelminakade 85, 3072 AP Rotterdam, Netherlands
+
+Loss Payee: DBS Bank Ltd, Singapore (as financier under Letter of Credit LC-DBS-2024-7891)
+
+VOYAGE DETAILS:
+Vessel: MV Pacific Voyager (IMO: 9876543)
+Flag State: Singapore
+Classification: Lloyd's Register - Class notation: 100A1, Chemical/Oil Tanker
+Voyage: Port of Singapore to Port of Rotterdam, Netherlands
+Estimated Transit: 28 days
+Charter Party Reference: CP-2024-0892
+
+SUBJECT MATTER INSURED:
+Commodity: Crude Palm Oil (CPO), RBD Grade
+Quantity: 74,850 Metric Tonnes
+Bill of Lading Reference: BL-2024-SG-4521
+
+INSURED VALUE:
+CIF Value: USD 67,365,000 (based on market price of USD 900/MT)
+Insured Value: USD 74,101,500 (CIF + 10%)
+Sum Insured: USD 74,101,500
+
+PREMIUM:
+Rate: 0.085% of insured value
+Premium Amount: USD 62,986.28
+Premium Payment: Due within 30 days of policy inception
+
+CONDITIONS OF COVER:
+1. Institute Cargo Clauses (A) - All Risks
+   Covering all risks of physical loss or damage from any external cause, including but not limited to:
+   - Vessel sinking, stranding, collision, or grounding
+   - Fire, explosion, or lightning
+   - Piracy, theft, or jettison
+   - Contamination from other cargo
+   - General Average sacrifice and salvage charges
+   - Temperature damage outside the range of 40°C - 50°C
+
+2. Institute War Clauses (Cargo)
+   Covering loss or damage caused by war, civil war, revolution, insurrection, or hostile acts.
+
+3. Institute Strikes Clauses (Cargo)
+   Covering loss or damage caused by strikes, lockouts, or labour disturbances.
+
+4. Terrorism Risk Insurance
+   Extended coverage for acts of terrorism as defined under Pool Re guidelines.
+
+EXCLUSIONS:
+1. Inherent vice or nature of the cargo (including natural quality deterioration within normal parameters)
+2. Wilful misconduct of the Assured
+3. Insufficiency or unsuitability of packing or preparation
+4. Delay (unless specifically covered)
+5. Insolvency or financial default of the Owners, Managers, or Operators of the vessel
+6. Nuclear, chemical, biological, or radiological contamination
+7. Cyber attack or electronic malfunction (unless resulting in a covered physical peril)
+8. Sanctions: No coverage shall apply to any loss, damage, or liability arising from trade in violation of applicable sanctions (UN, EU, US OFAC, Singapore MAS)
+
+CLAIMS PROCEDURE:
+1. Notice of Loss: The Assured shall notify the Underwriters within 72 hours of discovery of any loss or damage.
+2. Survey: Lloyd's Agent at the port of discharge (Rotterdam) shall be appointed to conduct survey. Survey costs borne by Underwriters.
+3. Documentation Required:
+   a. Original Bill of Lading (BL-2024-SG-4521)
+   b. Commercial Invoice
+   c. Charter Party Agreement (CP-2024-0892)
+   d. Certificate of Origin
+   e. Survey Report
+   f. Statement of Claim
+4. Claims Settlement: Within 30 business days of receipt of complete documentation.
+5. Subrogation: Upon payment of any claim, the Underwriters shall be subrogated to all rights of the Assured against third parties.
+
+GENERAL AVERAGE:
+General Average contributions shall be adjusted in London in accordance with the York-Antwerp Rules 2016, as stipulated in Bill of Lading BL-2024-SG-4521 and Charter Party CP-2024-0892.
+
+GOVERNING LAW AND JURISDICTION:
+This policy shall be governed by English Law. Any dispute arising under this policy shall be subject to the exclusive jurisdiction of the English Courts, or alternatively, arbitration in London under LMAA Terms.
+
+SPECIAL CONDITIONS:
+1. Vessel must maintain valid classification with Lloyd's Register throughout the voyage.
+2. Cargo temperature monitoring logs must be maintained and made available upon request.
+3. The Assured warrants that the vessel complies with ISM Code and ISPS Code requirements.
+4. Premium warranty: Vessel must not deviate from the direct route Singapore to Rotterdam without prior written approval from Underwriters.
+5. This policy is linked to and should be read in conjunction with Charter Party CP-2024-0892 and Bill of Lading BL-2024-SG-4521.
+
+Signed for and on behalf of the Underwriters:
+Mr. Richard Thornton, Senior Underwriter
+Lloyd's Market London - Syndicate 2468
+Date: 18 March 2024

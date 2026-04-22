@@ -1,0 +1,83 @@
+LETTER OF INDEMNITY
+Document Reference: LOI-2024-SG-0156
+Date: 21 March 2024
+
+FROM:
+Global Commodities Trading Pte Ltd ("Charterer/Shipper")
+8 Raffles Place, #30-01, Singapore 048619
+Represented by: Ms. Sarah Tan, VP Operations
+
+TO:
+Pacific Maritime Holdings Ltd. ("Owner/Carrier")
+12 Marina Boulevard, Singapore 018982
+Represented by: Captain James Chen, Director
+
+RE: Delivery of Cargo without Production of Original Bill of Lading
+Vessel: MV Pacific Voyager (IMO: 9876543)
+Voyage: Singapore to Rotterdam
+Charter Party: CP-2024-0892
+Bill of Lading: BL-2024-SG-4521
+Cargo: 74,850 MT Crude Palm Oil (RBD Grade)
+
+RECITALS:
+WHEREAS the cargo described above has been shipped on board MV Pacific Voyager pursuant to Charter Party Agreement CP-2024-0892 dated 15 March 2024;
+
+WHEREAS Bill of Lading BL-2024-SG-4521 dated 22 March 2024 was issued for the said cargo;
+
+WHEREAS the original Bills of Lading may not be available for presentation at the Port of Rotterdam at the time of the vessel's arrival due to banking document transit delays under Letter of Credit LC-DBS-2024-7891;
+
+WHEREAS the Consignee, European Refining Group B.V., requires timely delivery of the cargo to avoid storage costs and supply chain disruptions;
+
+NOW THEREFORE, the Charterer/Shipper hereby requests and undertakes as follows:
+
+CLAUSE 1 - REQUEST FOR DELIVERY
+1.1 The Charterer requests that the Owner/Carrier deliver the entire cargo of 74,850 MT Crude Palm Oil to European Refining Group B.V. at the Port of Rotterdam without requiring the production of the original Bill of Lading BL-2024-SG-4521.
+1.2 Delivery shall be made to Rotterdam Terminal 7 as specified in the Bill of Lading.
+
+CLAUSE 2 - INDEMNITY
+2.1 In consideration of the Owner/Carrier complying with the above request, the Charterer hereby agrees to indemnify and hold harmless the Owner/Carrier, its servants, agents, and sub-contractors against:
+   a) All liabilities, losses, damages, costs, and expenses (including legal fees) arising from delivery of the cargo without production of the original Bill of Lading;
+   b) Any claims by holders of the original Bill of Lading or any third party claiming title to or interest in the cargo;
+   c) Any claims arising from misdelivery, wrongful delivery, or conversion of the cargo;
+   d) All consequences of any nature whatsoever arising from the Owner's compliance with this request.
+
+2.2 The indemnity provided herein shall be unlimited in amount and duration, and shall survive the completion of the voyage and delivery of the cargo.
+
+CLAUSE 3 - BANK GUARANTEE
+3.1 As additional security, the Charterer shall procure a bank guarantee from DBS Bank Ltd, Singapore, in the amount of USD 74,101,500 (being 110% of the CIF cargo value), in favour of the Owner/Carrier.
+3.2 The bank guarantee shall remain valid for a period of 36 months from the date of delivery of the cargo.
+3.3 The bank guarantee reference: BG-DBS-2024-5567.
+
+CLAUSE 4 - ORIGINAL BILLS OF LADING
+4.1 The Charterer undertakes to procure and deliver all three (3) original Bills of Lading (BL-2024-SG-4521) to the Owner/Carrier as soon as they become available, and in any event within 90 days of the date of cargo delivery.
+4.2 Upon delivery of the original Bills of Lading, the Owner/Carrier shall release the bank guarantee referred to in Clause 3.
+
+CLAUSE 5 - WARRANTIES
+5.1 The Charterer warrants that:
+   a) It is the lawful shipper and has full authority to give this Letter of Indemnity;
+   b) The cargo is free from any lien, encumbrance, or third-party claim (except as disclosed);
+   c) The transaction does not violate any applicable international sanctions (UN, EU, US OFAC, Singapore);
+   d) European Refining Group B.V. is the legitimate consignee as stated in Bill of Lading BL-2024-SG-4521.
+
+CLAUSE 6 - GOVERNING LAW AND JURISDICTION
+6.1 This Letter of Indemnity shall be governed by and construed in accordance with English Law.
+6.2 Any dispute arising under this Letter of Indemnity shall be referred to arbitration in London under LMAA Terms, consistent with the dispute resolution provisions of Charter Party CP-2024-0892 and Bill of Lading BL-2024-SG-4521.
+
+CLAUSE 7 - RELATIONSHIP TO OTHER DOCUMENTS
+7.1 This Letter of Indemnity is supplementary to and should be read in conjunction with:
+   a) Charter Party Agreement CP-2024-0892 dated 15 March 2024;
+   b) Bill of Lading BL-2024-SG-4521 dated 22 March 2024;
+   c) Marine Insurance Policy MI-2024-LM-7823 dated 18 March 2024.
+7.2 In the event of any conflict between this Letter of Indemnity and the Charter Party or Bill of Lading, the terms of this Letter of Indemnity shall prevail with respect to the delivery of cargo without original Bills of Lading.
+
+Signed and sealed:
+
+For Global Commodities Trading Pte Ltd:
+Ms. Sarah Tan
+VP Operations
+Date: 21 March 2024
+
+Witnessed by:
+Mr. David Lim, Senior Legal Counsel
+Global Commodities Trading Pte Ltd
+Date: 21 March 2024
