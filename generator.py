@@ -793,3 +793,99 @@ def generate_all(db, num_voyages=2500, progress_callback=None):
             "total_seconds": round(t4 - t0, 2),
         },
     }
+
+
+# ─── CLI ────────────────────────────────────────────────────────────────────────
+# Run directly as `python generator.py` to rebuild documents + knowledge graph
+# without spinning up the FastAPI backend. The `/api/generate` endpoint in app.py
+# still works (it's a thin wrapper around generate_all above) — this is just the
+# no-backend path for the same job.
+
+def main() -> int:
+    import argparse
+    import os
+    import time
+    from dotenv import load_dotenv
+
+    parser = argparse.ArgumentParser(
+        description="Generate maritime documents and build the knowledge graph in MongoDB. "
+                    "Drops and recreates the `documents` and `knowledge_graph` collections.",
+    )
+    parser.add_argument(
+        "--voyages",
+        type=int,
+        default=2500,
+        help="Number of voyages to generate. Each voyage = 4 documents. Default: 2500 (= 10K docs).",
+    )
+    parser.add_argument(
+        "--db",
+        type=str,
+        default="maritime_demo",
+        help="MongoDB database name. Default: maritime_demo.",
+    )
+    parser.add_argument(
+        "--mongodb-uri",
+        type=str,
+        default=None,
+        help="MongoDB connection string. Defaults to $MONGODB_URI from .env.",
+    )
+    parser.add_argument(
+        "--yes",
+        "-y",
+        action="store_true",
+        help="Skip the 'this will drop the collections' confirmation prompt.",
+    )
+    args = parser.parse_args()
+
+    load_dotenv()
+    uri = args.mongodb_uri or os.environ.get("MONGODB_URI")
+    if not uri:
+        parser.error("MONGODB_URI is not set. Add it to .env or pass --mongodb-uri.")
+
+    client = MongoClient(uri, serverSelectionTimeoutMS=5000)
+    try:
+        client.admin.command("ping")
+    except Exception as e:
+        raise SystemExit(f"MongoDB connection failed: {e}")
+    print(f"Connected to MongoDB → database: {args.db}")
+
+    db = client[args.db]
+
+    # Safety: this drops `documents` and `knowledge_graph`. Prompt unless -y.
+    if not args.yes:
+        existing_docs = db["documents"].estimated_document_count()
+        existing_graph = db["knowledge_graph"].estimated_document_count()
+        if existing_docs or existing_graph:
+            print(
+                f"WARNING: {args.db}.documents has {existing_docs} docs, "
+                f"{args.db}.knowledge_graph has {existing_graph} entities. "
+                "Both collections will be DROPPED."
+            )
+            answer = input("Continue? [y/N] ").strip().lower()
+            if answer not in ("y", "yes"):
+                print("Aborted.")
+                return 1
+
+    def progress(done: int, total: int) -> None:
+        print(f"  [progress] {done}/{total} voyages generated")
+
+    print(f"Generating {args.voyages} voyages (~{args.voyages * 4} documents)...")
+    started = time.time()
+    stats = generate_all(db, num_voyages=args.voyages, progress_callback=progress)
+    elapsed = time.time() - started
+
+    print("\nDone.")
+    print(f"  documents        : {stats['documents_generated']:,}")
+    print(f"  voyages          : {stats['voyages']:,}")
+    print(f"  graph entities   : {stats['entities_in_graph']:,}")
+    print(f"  graph relations  : {stats['relationships_in_graph']:,}")
+    print(f"  timing breakdown : {stats['timing']}")
+    print(f"  wall clock       : {elapsed:.1f}s")
+
+    client.close()
+    return 0
+
+
+if __name__ == "__main__":
+    import sys
+    sys.exit(main())
